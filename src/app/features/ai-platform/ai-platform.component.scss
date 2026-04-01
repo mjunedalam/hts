@@ -1,0 +1,150 @@
+.ai-platform {
+  background: var(--hts-ink);
+  overflow: hidden;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0, 88, 168, 0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  &__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+
+  &__left {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    .eyebrow { display: block; }
+  }
+
+  &__headline {
+    color: var(--hts-text-on-dark);
+    em { font-style: italic; color: var(--hts-gold); }
+  }
+
+  &__body { color: var(--hts-text-on-dark-muted); }
+
+  &__body-2 {
+    color: rgba(244, 241, 234, 0.55);
+    font-size: 0.95rem;
+    strong { color: var(--hts-text-on-dark); font-weight: 700; }
+  }
+
+  &__cta-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+}
+
+// ── AI Pillars Grid ───────────────────────────────────────────────────────────
+.ai-pillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--hts-border-on-dark);
+  border: 1px solid var(--hts-border-on-dark);
+  margin-bottom: 1px;
+}
+
+.ai-pillar {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 22px 20px;
+  background: var(--hts-ink-soft);
+  transition: background var(--t-fast);
+
+  &:hover { background: var(--hts-ink-mid); }
+
+  &__icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(200, 151, 30, 0.1);
+    border: 1px solid rgba(200, 151, 30, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    mat-icon {
+      font-size: 20px;
+      color: var(--hts-gold);
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  &__title {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--hts-text-on-dark);
+  }
+
+  &__desc {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: rgba(244, 241, 234, 0.4);
+    line-height: 1.55;
+  }
+}
+
+// ── Sovereignty Badge ─────────────────────────────────────────────────────────
+.sovereignty-badge {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background: rgba(0, 105, 92, 0.12);
+  border: 1px solid rgba(0, 105, 92, 0.3);
+
+  .sov-icon {
+    font-size: 28px;
+    color: var(--hts-teal);
+    flex-shrink: 0;
+  }
+
+  .sov-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    .sov-title {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--hts-text-on-dark);
+    }
+
+    .sov-sub {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      color: var(--hts-teal);
+    }
+  }
+}
+
+@media (max-width: 1000px) {
+  .ai-platform__inner { grid-template-columns: 1fr; gap: 56px; }
+  .ai-pillars { grid-template-columns: 1fr; }
+}

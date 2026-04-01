@@ -1,0 +1,64 @@
+<section class="ai-platform section-pad" id="ai-platform">
+  <div class="container">
+    <div class="ai-platform__inner">
+
+      <!-- Left -->
+      <div class="ai-platform__left">
+        <span class="eyebrow" htsReveal>Enterprise AI Platform</span>
+        <h2 class="display-lg ai-platform__headline" htsReveal [revealDelay]="100">
+          Intelligence That Operates<br>
+          Within Your Governance<br>
+          <em>Boundaries — Not Outside Them.</em>
+        </h2>
+        <p class="body-lg ai-platform__body" htsReveal [revealDelay]="200">
+          The dominant AI deployment models require enterprises to transfer their most
+          sensitive operational data to external infrastructure. We reject this architecture.
+        </p>
+        <p class="body-md ai-platform__body-2" htsReveal [revealDelay]="280">
+          Habibi's enterprise AI platform is designed for on-premise and private-cloud
+          deployment — giving your organization the full capability of modern machine
+          learning infrastructure while retaining absolute control over your data,
+          your models, and your inference pipelines.
+          <strong>Your operational intelligence does not leave your environment.</strong>
+        </p>
+
+        <div class="ai-platform__cta-row" htsReveal [revealDelay]="360">
+          <a class="btn-primary" href="#">
+            Explore AI Platform
+            <mat-icon>arrow_forward</mat-icon>
+          </a>
+          <a class="btn-outline" href="#">
+            Architecture Overview
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Pillars Grid -->
+      <div class="ai-platform__right" htsReveal [revealDelay]="200">
+        <div class="ai-pillars">
+          @for (pillar of pillars; track pillar.title) {
+            <div class="ai-pillar">
+              <div class="ai-pillar__icon">
+                <mat-icon>{{ pillar.icon }}</mat-icon>
+              </div>
+              <div class="ai-pillar__text">
+                <h4 class="ai-pillar__title">{{ pillar.title }}</h4>
+                <p class="ai-pillar__desc">{{ pillar.desc }}</p>
+              </div>
+            </div>
+          }
+        </div>
+
+        <!-- Sovereignty Badge -->
+        <div class="sovereignty-badge">
+          <mat-icon class="sov-icon">verified_user</mat-icon>
+          <div class="sov-text">
+            <span class="sov-title">Data Sovereignty Guaranteed</span>
+            <span class="sov-sub">Zero data egress · On-premise architecture · Contractually guaranteed</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

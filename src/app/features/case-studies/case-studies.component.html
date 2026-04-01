@@ -1,0 +1,87 @@
+<section class="cases section-pad" id="case-studies">
+  <div class="container">
+
+    <div class="cases__header" htsReveal>
+      <span class="eyebrow">Case Intelligence</span>
+      <h2 class="display-lg cases__title">
+        Institutional Problems Require<br><em>Engineered Answers.</em>
+      </h2>
+      <p class="body-lg cases__intro">
+        Select engagements from our practice — documented as the technical
+        and operational problems they were, and the systems built to resolve them.
+      </p>
+    </div>
+
+    <div class="cases__list">
+      @for (cs of cases; track cs.title; let i = $index) {
+        <article class="case-card" [class.reversed]="i % 2 !== 0" htsReveal [revealDelay]="80">
+
+          <!-- Industry Tag Bar -->
+          <div class="case-card__tag-bar" [style.borderColor]="cs.accentColor">
+            <span class="case-card__industry" [style.color]="cs.accentColor">
+              {{ cs.industry }}
+            </span>
+            <span class="case-card__category label-mono">{{ cs.category }}</span>
+          </div>
+
+          <div class="case-card__body">
+
+            <!-- Left: Content -->
+            <div class="case-card__content">
+              <h3 class="display-sm case-card__title">"{{ cs.title }}"</h3>
+
+              <div class="case-card__text-block">
+                <p class="label-mono text-label">Challenge</p>
+                <p class="body-md">{{ cs.challenge }}</p>
+              </div>
+
+              <div class="case-card__text-block">
+                <p class="label-mono text-label">Our Approach</p>
+                <p class="body-md">{{ cs.solution }}</p>
+              </div>
+
+              <div class="case-card__tags">
+                @for (tag of cs.tags; track tag) {
+                  <span class="tech-tag">{{ tag }}</span>
+                }
+              </div>
+
+              <a class="btn-outline dark case-card__cta" href="#">
+                Read Technical Brief
+                <mat-icon>arrow_forward</mat-icon>
+              </a>
+            </div>
+
+            <!-- Right: Outcomes -->
+            <div class="case-card__outcomes">
+              <p class="label-mono outcomes-label">Measured Outcomes</p>
+              <div class="outcomes-grid">
+                @for (outcome of cs.outcomes; track outcome.label) {
+                  <div class="outcome-item">
+                    <span class="outcome-val" [style.color]="cs.accentColor">
+                      {{ outcome.value }}
+                    </span>
+                    <span class="outcome-label">{{ outcome.label }}</span>
+                    <span class="outcome-sub">{{ outcome.sub }}</span>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+
+        </article>
+      }
+    </div>
+
+    <div class="cases__footer" htsReveal>
+      <p class="body-sm">
+        Our full intelligence library contains documented case studies across all seven verticals.
+      </p>
+      <a class="btn-outline dark" href="#">
+        View All Case Studies
+        <mat-icon>east</mat-icon>
+      </a>
+    </div>
+
+  </div>
+</section>

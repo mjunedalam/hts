@@ -1,0 +1,104 @@
+<section class="industries section-pad" id="industries">
+  <div class="container">
+
+    <div class="industries__header" htsReveal>
+      <span class="eyebrow">Industry Solutions</span>
+      <h2 class="display-lg industries__title">
+        Every Industry Runs on Decisions.<br>
+        <em>We Engineer the Systems That Make Them.</em>
+      </h2>
+      <p class="body-lg industries__intro">
+        Operational complexity does not respect sector boundaries. Whether the environment
+        is a surgical ward, an automated production line, or a distributed retail network,
+        the underlying challenge is consistent: transforming fragmented data into reliable,
+        autonomous, and auditable intelligence.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Tab Group — Full width -->
+  <div class="industries__tabs-wrap" htsReveal [revealDelay]="200">
+    <mat-tab-group
+      class="industries__tab-group"
+      [selectedIndex]="selectedIndex()"
+      (selectedIndexChange)="onTabChange($event)"
+      animationDuration="300ms">
+
+      @for (industry of industries; track industry.id) {
+        <mat-tab>
+          <!-- Custom Tab Label -->
+          <ng-template mat-tab-label>
+            <div class="tab-label" [style.--tab-accent]="industry.accentColor">
+              <mat-icon class="tab-icon">{{ industry.icon }}</mat-icon>
+              <div class="tab-text">
+                <span class="tab-name">{{ industry.name }}</span>
+                <span class="tab-sub">{{ industry.tagline }}</span>
+              </div>
+            </div>
+          </ng-template>
+
+          <!-- Tab Panel Content -->
+          <div class="industry-panel">
+            <div class="container">
+              <div class="industry-panel__inner">
+
+                <!-- Left: Description -->
+                <div class="industry-panel__left">
+                  <div class="industry-panel__accent-bar"
+                       [style.background]="industry.accentColor"></div>
+
+                  <h3 class="display-md industry-panel__headline">
+                    {{ industry.headline }}
+                  </h3>
+                  <p class="body-lg industry-panel__body">{{ industry.body }}</p>
+
+                  <!-- Metrics -->
+                  <div class="industry-panel__metrics">
+                    @for (metric of industry.metrics; track metric.label) {
+                      <div class="ind-metric">
+                        <span class="ind-metric__val" [style.color]="industry.accentColor">
+                          {{ metric.value }}
+                        </span>
+                        <span class="ind-metric__label">{{ metric.label }}</span>
+                      </div>
+                    }
+                  </div>
+
+                  <a class="btn-outline dark" href="#">
+                    Explore {{ industry.name }} Solutions
+                    <mat-icon>arrow_forward</mat-icon>
+                  </a>
+                </div>
+
+                <!-- Right: Capabilities Grid -->
+                <div class="industry-panel__right">
+                  <p class="label-mono cap-label">Core Capabilities</p>
+                  <div class="capabilities-grid">
+                    @for (cap of industry.capabilities; track cap.title) {
+                      <div class="cap-card">
+                        <div class="cap-card__icon-wrap"
+                             [style.borderColor]="industry.accentColor + '33'">
+                          <mat-icon [style.color]="industry.accentColor">
+                            {{ cap.icon }}
+                          </mat-icon>
+                        </div>
+                        <div class="cap-card__text">
+                          <h4 class="cap-card__title">{{ cap.title }}</h4>
+                          <p class="cap-card__desc">{{ cap.desc }}</p>
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </mat-tab>
+      }
+    </mat-tab-group>
+  </div>
+
+</section>

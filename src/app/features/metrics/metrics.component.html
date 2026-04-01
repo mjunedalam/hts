@@ -1,0 +1,29 @@
+<section class="metrics section-pad-sm" id="metrics">
+  <div class="container">
+
+    <div class="metrics__header" htsReveal>
+      <span class="eyebrow">Operational Scale</span>
+      <h2 class="display-md metrics__title">
+        Numbers That Speak to<em> Institutional Scale.</em>
+      </h2>
+    </div>
+
+    <div class="metrics__grid">
+      @for (metric of metrics; track metric.label; let i = $index) {
+        <div class="metric-item" htsReveal [revealDelay]="i * 80">
+          <div class="metric-item__num">
+            {{ metric.display() }}<span class="metric-item__suffix">{{ metric.suffix }}</span>
+          </div>
+          <div class="metric-item__label">{{ metric.label }}</div>
+          <div class="metric-item__sub">{{ metric.sub }}</div>
+        </div>
+      }
+    </div>
+
+    <p class="metrics__note" htsReveal [revealDelay]="400">
+      All figures reflect documented, verified operational data from active client deployments.
+      Outcome metrics are measured against pre-engagement baselines and documented in engagement briefs.
+    </p>
+
+  </div>
+</section>

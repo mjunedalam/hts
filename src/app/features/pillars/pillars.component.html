@@ -1,0 +1,53 @@
+<section class="pillars section-pad" id="pillars">
+  <div class="container">
+
+    <div class="pillars__header" htsReveal>
+      <span class="eyebrow">Core Capabilities</span>
+      <h2 class="display-lg pillars__title">
+        Three Disciplines.<br><em>One Integrated System.</em>
+      </h2>
+      <p class="body-lg pillars__intro">
+        We engineer at the intersection of software precision, artificial intelligence,
+        and physical-world connectivity — not as separate service lines,
+        but as a unified technical doctrine.
+      </p>
+    </div>
+
+    <div class="pillars__grid">
+      @for (pillar of pillars; track pillar.title; let i = $index) {
+        <mat-card class="pillar-card" [class]="pillar.accentClass"
+                  htsReveal [revealDelay]="i * 120" matRipple>
+          <div class="pillar-card__top">
+            <div class="pillar-card__icon-wrap">
+              <mat-icon class="pillar-card__icon">{{ pillar.icon }}</mat-icon>
+            </div>
+            <span class="label-mono pillar-card__label">{{ pillar.label }}</span>
+          </div>
+
+          <mat-card-content class="pillar-card__content">
+            <h3 class="display-sm pillar-card__title">{{ pillar.title }}</h3>
+            <p class="body-md pillar-card__body">{{ pillar.body }}</p>
+
+            <ul class="pillar-card__features">
+              @for (feature of pillar.features; track feature) {
+                <li class="feature-item">
+                  <mat-icon class="feature-check">arrow_forward_ios</mat-icon>
+                  <span>{{ feature }}</span>
+                </li>
+              }
+            </ul>
+          </mat-card-content>
+
+          <div class="pillar-card__footer">
+            <a class="pillar-card__cta" [href]="pillar.ctaHref"
+               (click)="$event.preventDefault()">
+              {{ pillar.cta }}
+              <mat-icon>east</mat-icon>
+            </a>
+          </div>
+        </mat-card>
+      }
+    </div>
+
+  </div>
+</section>

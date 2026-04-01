@@ -1,0 +1,74 @@
+<section class="iot section-pad" id="iot">
+  <div class="container">
+    <div class="iot__inner">
+
+      <!-- Left: Animated Diagram -->
+      <div class="iot__visual" htsReveal>
+        <div class="iot-diagram">
+          <div class="iot-diagram__grid-bg"></div>
+          <div class="iot-diagram__pulse"></div>
+          <div class="iot-diagram__pulse delay1"></div>
+          <div class="iot-diagram__pulse delay2"></div>
+
+          <!-- Center Hub -->
+          <div class="iot-diagram__center">
+            <mat-icon>hub</mat-icon>
+            <span>Command Layer</span>
+          </div>
+
+          <!-- Sensor Nodes -->
+          @for (node of nodes; track node; let i = $index) {
+            <div class="iot-node" [class]="'iot-node--' + i">
+              <div class="iot-node__dot" [style.animationDelay]="(i * 0.35) + 's'"></div>
+              <span class="iot-node__label">{{ node }}</span>
+            </div>
+          }
+
+          <!-- Status Bar -->
+          <div class="iot-diagram__status">
+            <span class="status-live">
+              <span class="status-dot"></span>
+              LIVE
+            </span>
+            <span class="status-count">6 sensor clusters active</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Copy -->
+      <div class="iot__copy">
+        <span class="eyebrow" htsReveal>Industrial IoT Infrastructure</span>
+        <h2 class="display-lg iot__headline" htsReveal [revealDelay]="100">
+          Give Your Physical<br>Environment a<br>
+          <em>Central Nervous System.</em>
+        </h2>
+        <p class="body-lg iot__body" htsReveal [revealDelay]="180">
+          The distance between what happens in your operations and what appears in
+          your reporting has historically been measured in hours and days.
+          Enterprise IoT eliminates that distance — compressing the operational
+          feedback loop from days to milliseconds.
+        </p>
+
+        <div class="iot__caps" htsReveal [revealDelay]="260">
+          @for (cap of capabilities; track cap.title) {
+            <div class="iot-cap">
+              <mat-icon class="iot-cap__icon">{{ cap.icon }}</mat-icon>
+              <div>
+                <h4 class="iot-cap__title">{{ cap.title }}</h4>
+                <p class="iot-cap__desc">{{ cap.desc }}</p>
+              </div>
+            </div>
+          }
+        </div>
+
+        <div htsReveal [revealDelay]="340">
+          <a class="btn-outline dark" href="#">
+            IoT Architecture Overview
+            <mat-icon>arrow_forward</mat-icon>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

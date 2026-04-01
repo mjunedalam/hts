@@ -1,0 +1,139 @@
+<section class="hero" id="hero">
+  <!-- Background Grid -->
+  <div class="hero__grid-bg"></div>
+  <!-- Radial Glow -->
+  <div class="hero__glow"></div>
+
+  <!-- Data Ticker -->
+  <div class="hero__ticker">
+    <div class="ticker-track">
+      <span>Software Engineering</span>
+      <span class="sep">—</span>
+      <span>Artificial Intelligence</span>
+      <span class="sep">—</span>
+      <span>Enterprise IoT</span>
+      <span class="sep">—</span>
+      <span>Data Sovereignty</span>
+      <span class="sep">—</span>
+      <span>Autonomous Systems</span>
+      <span class="sep">—</span>
+      <span>Operational Intelligence</span>
+      <span class="sep">—</span>
+      <span>Software Engineering</span>
+      <span class="sep">—</span>
+      <span>Artificial Intelligence</span>
+      <span class="sep">—</span>
+      <span>Enterprise IoT</span>
+      <span class="sep">—</span>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="hero__inner">
+
+      <!-- Left: Copy -->
+      <div class="hero__copy">
+        <span class="eyebrow hero__eyebrow">Habibi Technology Solutions</span>
+
+        <h1 class="hero__headline display-xl">
+          The Architecture<br>
+          Beneath What<br>
+          <em>Comes Next.</em>
+        </h1>
+
+        <p class="hero__sub body-lg">
+          Enterprise software engineering, sovereign AI systems,<br>
+          and industrial IoT infrastructure — engineered for
+          organizations that operate where failure has consequences.
+        </p>
+
+        <!-- Rotating Industry Word -->
+        <div class="hero__industry-tag">
+          <span class="label-mono">Currently serving</span>
+          <span class="rotating-word" [class.visible]="visible()">
+            {{ currentWord }}
+          </span>
+        </div>
+
+        <div class="hero__actions">
+          <button class="btn-primary" matRipple
+            (click)="scrollToSection('#pillars')">
+            Explore Our Platform
+            <mat-icon>arrow_forward</mat-icon>
+          </button>
+          <button class="btn-outline"
+            (click)="scrollToSection('#industries')">
+            View Industry Solutions
+          </button>
+        </div>
+
+        <!-- Trust Strip -->
+        <div class="hero__trust">
+          <span class="trust-item">
+            <mat-icon class="trust-icon">verified</mat-icon>
+            HIPAA Aligned
+          </span>
+          <span class="trust-sep">·</span>
+          <span class="trust-item">
+            <mat-icon class="trust-icon">security</mat-icon>
+            ISO 27001
+          </span>
+          <span class="trust-sep">·</span>
+          <span class="trust-item">
+            <mat-icon class="trust-icon">shield</mat-icon>
+            GDPR Ready
+          </span>
+        </div>
+      </div>
+
+      <!-- Right: Visual -->
+      <div class="hero__visual">
+        <div class="vis-card">
+          <div class="vis-card__header">
+            <span class="label-mono">Live System Status</span>
+            <span class="status-dot"></span>
+          </div>
+          <div class="vis-card__metrics">
+            <div class="vm">
+              <span class="vm-val">99.97<span class="vm-unit">%</span></span>
+              <span class="vm-label">Uptime SLA</span>
+            </div>
+            <div class="vm-divider"></div>
+            <div class="vm">
+              <span class="vm-val">2.4M<span class="vm-unit">+</span></span>
+              <span class="vm-label">Data Points/Day</span>
+            </div>
+            <div class="vm-divider"></div>
+            <div class="vm">
+              <span class="vm-val">140<span class="vm-unit">+</span></span>
+              <span class="vm-label">Deployments</span>
+            </div>
+          </div>
+          <div class="vis-card__bar-chart">
+            <span class="label-mono">Industry Distribution</span>
+            <div class="bars">
+              @for (bar of industryBars; track bar.name) {
+                <div class="bar-row">
+                  <span class="bar-name">{{ bar.name }}</span>
+                  <div class="bar-track">
+                    <div class="bar-fill" [style.width]="bar.pct + '%'"></div>
+                  </div>
+                  <span class="bar-pct">{{ bar.pct }}%</span>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="hero__scroll" (click)="scrollToSection('#thesis')">
+    <span class="label-mono">Scroll</span>
+    <div class="scroll-line">
+      <div class="scroll-dot"></div>
+    </div>
+  </div>
+</section>

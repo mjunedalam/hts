@@ -1,0 +1,72 @@
+<nav class="navbar" [class.scrolled]="scrolled()" [class.mobile-open]="mobileOpen()">
+  <div class="navbar__container">
+    <!-- Logo -->
+    <a class="navbar__logo" href="#hero" (click)="scrollTo('#hero')">
+      <span class="logo-mark">H</span>
+      <div class="logo-text">
+        <span class="logo-name">HABIBI</span>
+        <span class="logo-sub">TECHNOLOGY SOLUTIONS</span>
+      </div>
+    </a>
+
+    <!-- Desktop Nav -->
+    <ul class="navbar__links">
+      @for (item of navItems; track item.label) {
+        <li class="nav-item"
+            [class.has-dropdown]="item.children"
+            (mouseenter)="item.children ? openDropdown(item.label) : null"
+            (mouseleave)="closeDropdown()">
+          <a class="nav-link"
+             [href]="item.href"
+             (click)="$event.preventDefault(); scrollTo(item.href)">
+            {{ item.label }}
+            @if (item.children) {
+              <mat-icon class="nav-chevron">expand_more</mat-icon>
+            }
+          </a>
+
+          @if (item.children && activeDropdown() === item.label) {
+            <div class="dropdown">
+              @for (child of item.children; track child.label) {
+                <a class="dropdown__item" [href]="child.href"
+                   (click)="$event.preventDefault(); scrollTo(child.href); closeDropdown()">
+                  <span class="dropdown__label">{{ child.label }}</span>
+                  <span class="dropdown__desc">{{ child.desc }}</span>
+                </a>
+              }
+            </div>
+          }
+        </li>
+      }
+    </ul>
+
+    <!-- CTA -->
+    <a class="navbar__cta btn-primary" href="#cta" (click)="$event.preventDefault(); scrollTo('#cta')">
+      Request Briefing
+      <mat-icon>arrow_forward</mat-icon>
+    </a>
+
+    <!-- Mobile Hamburger -->
+    <button class="hamburger" (click)="toggleMobile()" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  @if (mobileOpen()) {
+    <div class="mobile-menu">
+      @for (item of navItems; track item.label) {
+        <a class="mobile-link" [href]="item.href"
+           (click)="$event.preventDefault(); scrollTo(item.href); toggleMobile()">
+          {{ item.label }}
+        </a>
+      }
+      <a class="mobile-cta btn-primary" href="#cta"
+         (click)="$event.preventDefault(); scrollTo('#cta'); toggleMobile()">
+        Request Briefing →
+      </a>
+    </div>
+  }
+</nav>
